@@ -17,6 +17,26 @@ seo:
 <section class="page-content">
   <div class="wrapper-narrow">
 
+    {% if site.posts.size > 0 %}
+    <section class="blog-recent" aria-labelledby="notas-recientes">
+      <h2 id="notas-recientes">Notas recientes</h2>
+      {% for post in site.posts limit:2 %}
+      <article class="blog-entry">
+        {% if post.image %}
+        <a class="blog-thumbnail" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ post.image | relative_url }}" alt="" width="{{ post.image_width }}" height="{{ post.image_height }}" decoding="async">
+        </a>
+        {% endif %}
+        <div>
+          <p class="post-meta">{% if post.display_date %}{{ post.display_date }}{% else %}{{ post.date | date: "%d %b %Y" }}{% endif %} · {{ post.author | default: site.author.name }}</p>
+          <h3 class="post-list-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p class="post-excerpt">{{ post.description | default: post.excerpt | strip_html }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
     <div class="cards-grid" style="margin-bottom:40px">
       <div class="card">
         <div class="card-icon blue"><i data-lucide="newspaper"></i></div>
@@ -38,21 +58,19 @@ seo:
       </div>
     </div>
 
+    {% if site.posts.size > 2 %}
     <h2 style="margin-bottom:10px">Archivo en este sitio</h2>
     <p style="color:var(--text-secondary);margin-bottom:28px">Aquí quedan publicaciones anteriores y piezas que ayudan a entender la trayectoria detrás de lo que estoy construyendo hoy.</p>
 
-    {% if site.posts.size > 0 %}
     <ul class="post-list">
-      {% for post in site.posts %}
+      {% for post in site.posts offset:2 %}
       <li class="post-list-item">
         <h3 class="post-list-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
-        <p class="post-meta">{{ post.date | date: "%d %b %Y" }} · {{ post.author | default: site.author.name }}</p>
+        <p class="post-meta">{% if post.display_date %}{{ post.display_date }}{% else %}{{ post.date | date: "%d %b %Y" }}{% endif %} · {{ post.author | default: site.author.name }}</p>
         <p class="post-excerpt">{{ post.description | default: post.excerpt | strip_html }}</p>
       </li>
       {% endfor %}
     </ul>
-    {% else %}
-    <p>Aún no hay artículos publicados.</p>
     {% endif %}
   </div>
 </section>
